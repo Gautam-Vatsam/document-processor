@@ -1,91 +1,53 @@
-# Document Processor — Azure Functions
+# Document Processor — AI and PDF Engineering Samples
 
-An Azure Functions v4 / .NET 8 isolated-worker demonstration of serverless AI-assisted document workflows.
+A public .NET 8 portfolio repository demonstrating Azure Functions, Azure OpenAI integration, and a separate HTML-to-PDF report-generation sample.
 
-> This is an independent portfolio sample. It is not employer or client source code. The document Q&A described here is a lightweight demonstration and should not be represented as a complete production RAG platform unless retrieval, chunking, embeddings, and source attribution are implemented and tested.
+> These are independently authored demonstration projects. They are not employer or client source code. Do not use sample tenant identifiers, placeholder settings, or demo endpoints as production security controls.
 
-## What it demonstrates
+## Projects
+
+### 1. Azure Functions document processor
+
+Located in `DocumentProcessor/`.
 
 - Azure Functions v4 with .NET isolated worker.
-- HTTP-triggered endpoints for health checks and AI-assisted workflows.
-- Azure OpenAI REST API integration.
-- Chat completion.
-- Document question-answering over supplied document text.
-- Ticket categorization and suggestion.
-- Application Insights configuration.
+- Azure OpenAI chat and document Q&A demonstrations.
+- AI-assisted ticket suggestion.
+- Application Insights integration points.
+
+The document Q&A sample uses supplied document text as context. It is not a complete retrieval-augmented generation (RAG) pipeline: chunking, embeddings, vector retrieval and source citations remain future enhancements.
+
+[Read the Functions project guide](DocumentProcessor/README.md)
+
+### 2. Fire Inspection PDF Generator
+
+Located in `Samples/FireInspectionPdf/`.
+
+- .NET 8 minimal API.
+- HTML-based fire-door inspection report template.
+- IronPDF rendering to downloadable PDF.
+- Property details, inspection summary, and multi-page door schedule.
+- HTML encoding and request-size limits in the demonstration endpoint.
+
+[Read the Fire Inspection PDF project guide](Samples/FireInspectionPdf/README.md)
+
+The PDF sample is inspired by common fire-inspection reporting requirements. It is independently written and does not include proprietary employer templates, customer information, or production report data.
 
 ## Technology
 
 - C# / .NET 8
 - Azure Functions v4 (isolated worker)
 - Azure OpenAI REST API
+- IronPDF
+- ASP.NET Core minimal APIs
 - Application Insights
-- Azure Functions Core Tools
 
-## Functions and routes
+## Security and operational notes
 
-| Function | Method and route | Purpose |
-|---|---|---|
-| Health | GET `/api/health` | Health check |
-| AI Chat | POST `/api/ai/chat` | Chat completion |
-| Document Q&A | POST `/api/ai/document-qa` | Q&A demonstration |
-| Ticket Suggestion | POST `/api/ai/suggest-ticket` | Ticket triage suggestion |
-
-Confirm exact route and authorization settings in the function attributes before integrating a client.
-
-## Prerequisites
-
-- .NET 8 SDK
-- Azure Functions Core Tools v4
-- Azure OpenAI resource and deployment for AI endpoints
-
-## Local setup
-
-Configure `local.settings.json` locally. Do not commit this file with real credentials.
-
-Example:
-
-```json
-{
-  "IsEncrypted": false,
-  "Values": {
-    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
-    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
-    "AzureOpenAI__Endpoint": "https://YOUR-RESOURCE.openai.azure.com/",
-    "AzureOpenAI__ApiKey": "YOUR-KEY",
-    "AzureOpenAI__Deployment": "YOUR-DEPLOYMENT"
-  }
-}
-```
-
-Restore, build, and run:
-
-```bash
-dotnet restore
-dotnet build
-func start
-```
-
-The local Functions host normally listens on http://localhost:7071.
-
-## Security and operational considerations
-
-- Keep API keys in local secrets or a managed secret store.
-- Use managed identity where supported in Azure.
-- Validate request sizes and uploaded file types.
-- Apply authentication and authorization to non-public endpoints.
-- Add rate limiting, timeouts, and retry policies for model calls.
-- Avoid logging document contents or personal data.
-- Configure Application Insights sampling and retention appropriately.
-
-## Roadmap
-
-- Add durable document storage and processing status.
-- Implement chunking and embeddings for a full RAG workflow.
-- Add a vector store and source citations.
-- Add automated tests for prompt handling and failure cases.
-- Add CI build and deployment workflows.
-- Add request validation and consistent error contracts.
+- Keep API keys and the IronPDF license key in local secrets or a managed secret store.
+- Never commit real credentials, production data, inspection photos, or customer documents.
+- Add authentication, authorization, rate limiting, request validation, and telemetry before deploying the samples.
+- Review each project's README for prerequisites and local setup.
 
 ## Maintainer
 
