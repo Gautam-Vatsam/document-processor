@@ -1,56 +1,95 @@
-# document-processor
+# Document Processor — Azure Functions
 
-Azure Functions v4 (.NET 8, isolated worker) demonstrating **event-driven document processing** — the same pattern I used to integrate generative AI / Azure OpenAI + RAG into enterprise document workflows (auto-filling fire-inspection forms, extracting data, generating reports).
+An Azure Functions v4 / .NET 8 isolated-worker demonstration of serverless AI-assisted document workflows.
+
+> This is an independent portfolio sample. It is not employer or client source code. The document Q&A described here is a lightweight demonstration and should not be represented as a complete production RAG platform unless retrieval, chunking, embeddings, and source attribution are implemented and tested.
 
 ## What it demonstrates
-- **Azure Functions v4** with HTTP triggers (`Health`, `AiChat`, `AiDocumentQA`, `AiSuggestTicket`)
-- **AI chat**: serverless Azure OpenAI chat completion via REST API
-- **Document Q&A (RAG-lite)**: answers questions from provided document text using Azure OpenAI
-- **AI ticket triage**: category, priority, and troubleshooting steps from free-text
-- **Configuration**: App Settings for Azure OpenAI endpoint, API key, deployment name
-- **Serverless / event-driven**: designed to run on Azure Functions consumption plan
 
-## Tech stack
-- Azure Functions v4 (.NET isolated worker)
+- Azure Functions v4 with .NET isolated worker.
+- HTTP-triggered endpoints for health checks and AI-assisted workflows.
+- Azure OpenAI REST API integration.
+- Chat completion.
+- Document question-answering over supplied document text.
+- Ticket categorization and suggestion.
+- Application Insights configuration.
+
+## Technology
+
 - C# / .NET 8
+- Azure Functions v4 (isolated worker)
 - Azure OpenAI REST API
 - Application Insights
+- Azure Functions Core Tools
 
-## Functions
+## Functions and routes
 
-| Function | Route | Auth | Description |
-|----------|-------|------|-------------|
-| `Health` | GET /api/health | Anonymous | Health check |
-| `AiChat` | POST /api/ai/chat | Function | Azure OpenAI chat completion |
-| `AiDocumentQA` | POST /api/ai/document-qa | Function | RAG-lite document question answering |
-| `AiSuggestTicket` | POST /api/ai/suggest-ticket | Function | Ticket triage suggestion |
+| Function | Method and route | Purpose |
+|---|---|---|
+| Health | GET `/api/health` | Health check |
+| AI Chat | POST `/api/ai/chat` | Chat completion |
+| Document Q&A | POST `/api/ai/document-qa` | Q&A demonstration |
+| Ticket Suggestion | POST `/api/ai/suggest-ticket` | Ticket triage suggestion |
 
-## Run locally
+Confirm exact route and authorization settings in the function attributes before integrating a client.
+
+## Prerequisites
+
+- .NET 8 SDK
+- Azure Functions Core Tools v4
+- Azure OpenAI resource and deployment for AI endpoints
+
+## Local setup
+
+Configure `local.settings.json` locally. Do not commit this file with real credentials.
+
+Example:
+
+```json
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "AzureOpenAI__Endpoint": "https://YOUR-RESOURCE.openai.azure.com/",
+    "AzureOpenAI__ApiKey": "YOUR-KEY",
+    "AzureOpenAI__Deployment": "YOUR-DEPLOYMENT"
+  }
+}
+```
+
+Restore, build, and run:
+
 ```bash
-cd document-processor
 dotnet restore
 dotnet build
 func start
 ```
 
-Functions available at:
-- `GET http://localhost:7071/api/health`
-- `POST http://localhost:7071/api/ai/chat`
-- `POST http://localhost:7071/api/ai/document-qa`
-- `POST http://localhost:7071/api/ai/suggest-ticket`
+The local Functions host normally listens on http://localhost:7071.
 
-Set `AzureOpenAI__Endpoint`, `AzureOpenAI__ApiKey`, and `AzureOpenAI__Deployment` in `local.settings.json` before calling AI functions.
+## Security and operational considerations
 
-## Run locally
-```bash
-cd document-processor
-dotnet restore
-dotnet build
-func start
-```
-Functions available at:
-- `POST http://localhost:7071/api/documents/process`
-- `GET http://localhost:7071/api/health`
+- Keep API keys in local secrets or a managed secret store.
+- Use managed identity where supported in Azure.
+- Validate request sizes and uploaded file types.
+- Apply authentication and authorization to non-public endpoints.
+- Add rate limiting, timeouts, and retry policies for model calls.
+- Avoid logging document contents or personal data.
+- Configure Application Insights sampling and retention appropriately.
 
-## How this maps to my experience
-This mirrors the AI-powered document processing I built using Azure Functions, Service Bus, Azure OpenAI, and RAG pipelines to replace manual steps in inspection workflows at Acache Technologies.
+## Roadmap
+
+- Add durable document storage and processing status.
+- Implement chunking and embeddings for a full RAG workflow.
+- Add a vector store and source citations.
+- Add automated tests for prompt handling and failure cases.
+- Add CI build and deployment workflows.
+- Add request validation and consistent error contracts.
+
+## Maintainer
+
+**Gautam Vatsam**
+
+- Portfolio: https://gautamvatsam.netlify.app/
+- GitHub: https://github.com/Gautam-Vatsam
