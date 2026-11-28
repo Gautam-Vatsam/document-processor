@@ -1,8 +1,8 @@
-# Document Processor — AI and PDF Engineering Samples
+# Document Processor — AI, PDF and Event-Driven Samples
 
-A public .NET 8 portfolio repository demonstrating Azure Functions, Azure OpenAI integration, and a separate HTML-to-PDF report-generation sample.
+A public .NET 8 portfolio repository demonstrating Azure Functions, Azure OpenAI integration, fire-inspection PDF generation, and cloud event-driven architecture.
 
-> These are independently authored demonstration projects. They are not employer or client source code. Do not use sample tenant identifiers, placeholder settings, or demo endpoints as production security controls.
+> These are independently authored demonstrations. They are not employer or client source code. Do not use placeholder settings or sample endpoints as production security controls.
 
 ## Projects
 
@@ -15,39 +15,58 @@ Located in `DocumentProcessor/`.
 - AI-assisted ticket suggestion.
 - Application Insights integration points.
 
-The document Q&A sample uses supplied document text as context. It is not a complete retrieval-augmented generation (RAG) pipeline: chunking, embeddings, vector retrieval and source citations remain future enhancements.
+The document Q&A sample uses supplied document text as context. It is not a complete RAG pipeline: chunking, embeddings, vector retrieval and source citations remain future enhancements.
 
-[Read the Functions project guide](DocumentProcessor/README.md)
+[Functions project guide](DocumentProcessor/README.md)
 
 ### 2. Fire Inspection PDF Generator
 
 Located in `Samples/FireInspectionPdf/`.
 
-- .NET 8 minimal API.
-- HTML-based fire-door inspection report template.
-- IronPDF rendering to downloadable PDF.
-- Property details, inspection summary, and multi-page door schedule.
-- HTML encoding and request-size limits in the demonstration endpoint.
+- .NET 8 Minimal API and IronPDF.
+- HTML-based fire-door inspection report.
+- Property details, inspection summary and door-by-door schedule.
+- HTML encoding and request-size limits.
 
-[Read the Fire Inspection PDF project guide](Samples/FireInspectionPdf/README.md)
+[Fire Inspection PDF project guide](Samples/FireInspectionPdf/README.md)
 
-The PDF sample is inspired by common fire-inspection reporting requirements. It is independently written and does not include proprietary employer templates, customer information, or production report data.
+This is independently authored sample code inspired by common fire-inspection reporting needs. It does not include proprietary employer templates or customer data.
+
+### 3. Azure Event-Driven Architecture
+
+Located in `Samples/AzureEventDriven/`.
+
+- Blob Storage for document payloads.
+- Azure Service Bus for asynchronous work dispatch.
+- Azure Functions for background processing.
+- Idempotency, retries, dead-letter handling and status tracking guidance.
+
+[Event-driven architecture guide](Samples/AzureEventDriven/README.md)
+
+This folder currently contains the architecture guide; the end-to-end deployable worker pipeline remains future work.
+
+### 4. Ask Gautam AI — Standalone Chatbot
+
+Located in `Samples/AskGautamAI/`.
+
+- React + TypeScript client direction.
+- ASP.NET Core backend.
+- Azure OpenAI called server-side only.
+- Curated public professional profile and project knowledge.
+
+[Standalone chatbot guide](Samples/AskGautamAI/README.md)
+
+The current working chat UI component is in [saas-dashboard](https://github.com/Gautam-Vatsam/saas-dashboard/blob/main/src/components/AIChat.jsx). The standalone app and dedicated endpoint remain future work.
 
 ## Technology
 
-- C# / .NET 8
-- Azure Functions v4 (isolated worker)
-- Azure OpenAI REST API
-- IronPDF
-- ASP.NET Core minimal APIs
-- Application Insights
+C# / .NET 8, Azure Functions v4, Azure OpenAI, IronPDF, ASP.NET Core, Azure Service Bus, Blob Storage and Application Insights.
 
-## Security and operational notes
+## Security
 
 - Keep API keys and the IronPDF license key in local secrets or a managed secret store.
-- Never commit real credentials, production data, inspection photos, or customer documents.
-- Add authentication, authorization, rate limiting, request validation, and telemetry before deploying the samples.
-- Review each project's README for prerequisites and local setup.
+- Never commit real credentials, customer data, inspection photos or private company templates.
+- Add authentication, authorization, rate limiting, request validation and telemetry before deployment.
 
 ## Maintainer
 
